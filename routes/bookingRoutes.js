@@ -6,20 +6,33 @@ import {
   updateBookingStatus,
   deleteBooking,
 } from "../controllers/bookingController.js";
-import { optionalAuth, requireAuth } from "../middleware/authMiddleware.js";
+import {
+  getResortSettings,
+  updateResortSettings,
+} from "../controllers/userController.js";
+import {
+  optionalAuth,
+  requireAuth,
+  requireAdmin,
+} from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Base path: /pcy/admin/booking (or /pcy/server/inquiry)
+// Base path: /pcy/admin/booking
 router
   .route("/")
   .get(requireAuth, getAllBooking)
   .post(optionalAuth, createBooking);
 
+// Settings routes (MUST come BEFORE /:id)
+router.get("/public/settings", getResortSettings);
+router.get("/settings", requireAuth, getResortSettings);
+router.put("/settings", requireAuth, requireAdmin, updateResortSettings);
+
 // Mark single inquiry as read
 router.patch("/:id/read", requireAuth, markBookingAsRead);
 
-// Item path
+// Item path (wildcard /:id stays at the bottom)
 router
   .route("/:id")
   .patch(requireAuth, updateBookingStatus)

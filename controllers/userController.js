@@ -74,8 +74,15 @@ export async function getResortSettings(req, res) {
 // PUT /pcy/admin/settings
 export async function updateResortSettings(req, res) {
   try {
-    const { checkInTime, checkOutTime, reminderDays, autoMarkInquiryRead } =
-      req.body;
+    const {
+      checkInTime,
+      checkOutTime,
+      reminderDays,
+      autoMarkInquiryRead,
+      contactName,
+      contactMobile,
+      contactEmail,
+    } = req.body;
 
     const updated = await AdminSettings.findOneAndUpdate(
       { key: "default" },
@@ -85,6 +92,15 @@ export async function updateResortSettings(req, res) {
         reminderDays: Number(reminderDays) || 3,
         autoMarkInquiryRead:
           autoMarkInquiryRead === true || autoMarkInquiryRead === "true",
+        ...(contactName !== undefined && {
+          contactName: String(contactName).trim(),
+        }),
+        ...(contactMobile !== undefined && {
+          contactMobile: String(contactMobile).trim(),
+        }),
+        ...(contactEmail !== undefined && {
+          contactEmail: String(contactEmail).trim(),
+        }),
       },
       { returnDocument: "after", upsert: true },
     );

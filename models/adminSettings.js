@@ -8,6 +8,11 @@ const adminSettingsSchema = new mongoose.Schema(
     checkOutTime: { type: String, default: "12:00" },
     reminderDays: { type: Number, default: 3 },
     autoMarkInquiryRead: { type: Boolean, default: false },
+
+    // inquiryForm server error default message
+    contactName: { type: String, default: "Mac Salik" },
+    contactMobile: { type: String, default: "09175552321" },
+    contactEmail: { type: String, default: "info@pcybeachresort.com" },
   },
   { timestamps: true },
 );

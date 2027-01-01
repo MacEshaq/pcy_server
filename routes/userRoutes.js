@@ -17,7 +17,7 @@ router.post("/login", loginUser);
 router.get("/", requireAuth, requireAdmin, getUsers);
 router.post("/", requireAuth, requireAdmin, createUser);
 
-// Resort settings routes
+// Admin settings protected routes
 router.get("/settings", requireAuth, getResortSettings);
 router.put("/settings", requireAuth, requireAdmin, updateResortSettings);
 
